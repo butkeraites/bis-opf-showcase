@@ -56,7 +56,7 @@ scripts/   run_all.py  figures.py  build_page.py
 results/   *.json  summary.csv  solver_config.json
 figures/   *.svg   case14_layout.json
 tests/     test_loader.py  test_reference.py  test_acpf.py
-page/      index.html  print.css
+page/      template.html  index.html  artifact.html   (print CSS is inline in template.html)
 ```
 
 ## Run it

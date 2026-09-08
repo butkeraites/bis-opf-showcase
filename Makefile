@@ -1,5 +1,5 @@
 # bis-opf-showcase — reproduce every number from a clean clone.
-.PHONY: help install results figures page test lint clean
+.PHONY: help install results figures page test clean
 
 help:
 	@echo "make install   install amplpy + open-source solver modules (highs, coin/ipopt)"

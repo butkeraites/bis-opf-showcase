@@ -113,6 +113,7 @@ table.transfer code{font-family:var(--mono);font-size:11.5px;color:var(--accent-
 /* figures */
 .fig{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
 figcaption.cap,.figcap{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:10px}
+.meta{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:8px}
 .figrow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 
 .notation{width:100%;font-size:12.5px}
@@ -140,12 +141,11 @@ footer.foot{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
   .stagehead .kick{display:none}
 }
 @media print{
+  html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:var(--bg)}
   header.top,.rail{position:static;backdrop-filter:none}
-  body{background:var(--bg)}
   .sidebar{position:static}
   section.stage{break-inside:avoid}
   a{color:var(--text-dim)}
-  -webkit-print-color-adjust:exact;print-color-adjust:exact;
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
@@ -173,7 +173,7 @@ footer.foot{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
   <p class="eyebrow">Method demonstration · optimal power flow</p>
   <span class="pill tagpill">Science, not model wrappers.</span>
   <h1>The same method, on a <span class="grad">grid we have never sold into</span>.</h1>
-  <p class="lede"><span class="strong">BIS builds decision systems</span> — routing, scheduling, forecasting, and robust optimization, delivered to production. Our proof points are in those domains, cited below. We chose optimal power flow precisely because BIS has <span class="strong">no power-systems client</span>: with no résumé to lean on, what follows is the method itself, executed on the canonical IEEE test systems and checked against the published PGLib&#8209;OPF baseline. Every number on this page was computed by the linked repository.</p>
+  <p class="lede"><span class="strong">BIS builds decision systems</span> — routing, scheduling, forecasting, and robust optimization, delivered to production. Our proof points are in those domains, cited below. We chose optimal power flow precisely because BIS has <span class="strong">no power-systems client</span>: with no résumé to lean on, what follows is the method itself, executed on the canonical IEEE test systems and checked against the published PGLib&#8209;OPF baseline. Every optimal-power-flow result on this page was computed by the linked repository.</p>
 
   <div class="stats">
     <div class="stat"><div class="v">&minus;20<span class="u">%</span></div><div class="l">fleet cut on a 40,000+ location routing engine</div></div>
@@ -235,7 +235,7 @@ footer.foot{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
     <p>So BIS does not hand-wave "the solver found the optimum." It computes a <strong class="strong">convex lower bound</strong> — the Jabr second-order-cone relaxation — and reports the gap. Lift the voltage products to w<sub>i</sub>=|V<sub>i</sub>|², c<sub>ij</sub>=|V<sub>i</sub>||V<sub>j</sub>|cos θ<sub>ij</sub>, s<sub>ij</sub>=|V<sub>i</sub>||V<sub>j</sub>|sin θ<sub>ij</sub>; the only nonconvexity, c²+s²=w<sub>i</sub>w<sub>j</sub>, is relaxed to the cone c²+s² ≤ w<sub>i</sub>w<sub>j</sub>. Its optimum is a certified floor under the AC cost.</p>
     <h3 class="sub">Branch π-model</h3>
     <div class="fig">
-      <svg viewBox="0 0 640 220" width="100%" font-family="var(--mono)" aria-label="Branch pi-model with tap, shift, series admittance and line charging">
+      <svg viewBox="0 0 640 220" width="100%" role="img" font-family="ui-monospace,'SF Mono',Menlo,monospace" aria-label="Branch pi-model with tap, shift, series admittance and line charging">
         <line x1="70" y1="70" x2="230" y2="70" stroke="#2c3d5c" stroke-width="2"/>
         <rect x="230" y="52" width="60" height="36" rx="6" fill="none" stroke="#5b9bff" stroke-width="1.6"/>
         <text x="260" y="45" fill="#808faa" font-size="12" text-anchor="middle">τ : 1  ∠φ</text>
@@ -369,9 +369,9 @@ footer.foot{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
   <div class="stagehead"><div><p class="eyebrow">Stage 6 · Production</p><h2>A model in the customer's stack, with a status they can act on</h2></div>
     <div class="kick">Not a notebook someone has to remember to open.</div></div>
   <div class="grid"><div class="body">
-    <p>The architecture a utility integrator would recognize: a case snapshot or an EMS/SCADA export enters an adapter that does per-unit conversion and the data checks, an amplpy service solves, results are versioned against the input snapshot hash, and they leave through an API, a dashboard, or a report. A day-ahead batch path and an on-demand what-if path share the service. A fallback lane matters: if AC fails to converge, fall back to a DC solve plus an AC feasibility check, and flag the result rather than return a silent guess.</p>
+    <p>A standard integration architecture: a case snapshot or an EMS/SCADA export enters an adapter that does per-unit conversion and the data checks, an amplpy service solves, results are versioned against the input snapshot hash, and they leave through an API, a dashboard, or a report. A day-ahead batch path and an on-demand what-if path share the service. A fallback lane matters: if AC fails to converge, fall back to a DC solve plus an AC feasibility check, and flag the result rather than return a silent guess.</p>
     <div class="fig">
-      <svg viewBox="0 0 1040 300" width="100%" font-family="var(--mono)" aria-label="Production architecture: snapshot to adapter to amplpy service to solver to results store to API">
+      <svg viewBox="0 0 1040 300" width="100%" role="img" font-family="ui-monospace,'SF Mono',Menlo,monospace" aria-label="Production architecture: snapshot to adapter to amplpy service to solver to results store to API">
         <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#5b9bff"/></marker></defs>
         <style>.bx{fill:#16203a;stroke:#2c3d5c;stroke-width:1.4;rx:10}.bl{fill:#eef2fb;font-size:13px}.sm{fill:#808faa;font-size:11px}.fl{stroke:#5b9bff;stroke-width:1.6;fill:none;marker-end:url(#ar)}</style>
         <rect class="bx" x="20" y="60" width="150" height="60" rx="10"/><text class="bl" x="95" y="86" text-anchor="middle">Snapshot /</text><text class="bl" x="95" y="104" text-anchor="middle">EMS export</text>
@@ -391,7 +391,7 @@ footer.foot{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
   </div>
   <aside class="sidebar"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5b9bff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="8" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 8h.01M7 17h.01"/></svg></div>
     <div class="t">Where the method comes from</div>
-    <p>The serving, cost, and integration patterns here are the ones behind that 5&#8209;day&nbsp;→&nbsp;5&#8209;minute deployment and the distance-matrix service — real systems in production, described as method, not resold as power experience.</p></aside>
+    <p>These serving, cost, and integration patterns come from real systems BIS runs in production — described here as method, not resold as power experience.</p></aside>
   </div>
 </div></section>
 
@@ -401,7 +401,7 @@ footer.foot{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
     <div class="kick">The engagement ends when they can run it without us.</div></div>
   <div class="grid"><div class="body">
     <p>What the customer owns at the end: the repository; one page of documentation per model (intent, assumptions, sets and parameters, each constraint in plain language, known limits); the test suite with its reference cases; a runbook covering how to add a case, change a limit, swap a solver, and read a failed <span class="mono">solve_result</span>; and recorded pairing sessions. The maintainability is built into the code, not bolted on: every parameter carries the source column it came from, every Stage&nbsp;1 assumption is a named constant, and each model file heads with the citation of its formulation.</p>
-    <p>This repository is that handoff in miniature — <span class="mono">make results</span> reproduces every number on this page from a clean clone, <span class="mono">make test</span> asserts the acceptance bar, and the models carry their references.</p>
+    <p>This repository is that handoff in miniature — <span class="mono">make results</span> reproduces every OPF number on this page from a clean clone, <span class="mono">make test</span> asserts the acceptance bar, and the models carry their references.</p>
     <table><thead><tr><th>Handoff item</th><th>Artifact</th><th>Signed off by</th></tr></thead><tbody>
       <tr><td>Models &amp; loader</td><td class="file">model/ · opf/</td><td>lead engineer</td></tr>
       <tr><td>Model documentation</td><td class="file">one page per model</td><td>domain owner</td></tr>
@@ -422,7 +422,7 @@ footer.foot{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
   <div class="stagehead"><div><p class="eyebrow">The method transfers</p><h2>Seven stages, one discipline</h2></div></div>
   {{TABLE:methodtransfer}}
   <div class="honesty">
-    <strong class="strong">BIS has not delivered a utility or power-systems engagement.</strong> Every number above was computed on public IEEE test cases with open-source solvers and can be reproduced from the <a href="https://github.com/butkeraites/bis-opf-showcase">linked repository</a>.
+    <strong class="strong">BIS has not delivered a utility or power-systems engagement.</strong> Every optimal-power-flow number above was computed on public IEEE test cases with open-source solvers and can be reproduced from the <a href="https://github.com/butkeraites/bis-opf-showcase">linked repository</a>. The four proof points in the stat tiles and the left column of the table above are BIS's cited prior work in other domains, not power.
   </div>
   <div class="engage">
     <div>
@@ -434,7 +434,7 @@ footer.foot{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);f
   </div>
   <p class="eyebrow" style="margin-top:24px">Sources</p>
   <ul class="sources">
-    <li>Babaeinejadsarookolaee et&nbsp;al. (2019), <em>The Power Grid Library for Benchmarking AC Optimal Power Flow Algorithms</em> — PGLib-OPF v21.07 cases and baseline.</li>
+    <li>Babaeinejadsarookolaee et&nbsp;al. (2019), <em>The Power Grid Library for Benchmarking AC Optimal Power Flow Algorithms</em> — PGLib-OPF v21.07 case data; reference objectives and gaps are the published PowerModels (v0.17.2) baseline, unchanged for these four IEEE "Typical" cases.</li>
     <li>Cain, O'Neill &amp; Castillo (2012), <em>History of Optimal Power Flow and Formulations</em> (FERC).</li>
     <li>Jabr (2006), <em>Radial Distribution Load Flow Using Conic Programming</em> — the SOC relaxation.</li>
     <li>Wächter &amp; Biegler (2006), <em>On the implementation of an interior-point filter line-search algorithm</em> — IPOPT.</li>

@@ -14,7 +14,8 @@ var p     {k in GEN} >= Pmin[k], <= Pmax[k];   # active dispatch (p.u.)
 var theta {BUS};                               # bus voltage angle (radians)
 
 # DC branch flow, defined variable. The DC susceptance is the true series
-# susceptance magnitude, -b = Im(1/(r+jx)) = x/(r^2+x^2), NOT the textbook 1/x
+# susceptance magnitude -b = x/(r^2+x^2), where b = Im(1/(r+jx)) = -x/(r^2+x^2)
+# (see common.mod); this is NOT the textbook 1/x
 # (they differ on branches with appreciable resistance). Following the standard
 # DC-power-flow / PowerModels convention, the off-nominal tap is dropped in the
 # linearised flow while the phase shift is kept. Matching the published PGLib DC

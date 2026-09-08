@@ -30,17 +30,17 @@ def _load(name):
 
 
 def test_ac_reproduces_pglib_baseline():
-    """AC objective within 1e-4 relative of the PGLib published baseline."""
+    """AC objective within 1e-5 relative of the PGLib baseline (the advertised bar)."""
     repro = _load("reproduction.json")
     assert repro, "no cases solved"
     for case, r in repro.items():
-        assert r["ac_relerr"] <= 1e-4, f"{case}: AC relerr {r['ac_relerr']:.2e}"
+        assert r["ac_relerr"] <= 1e-5, f"{case}: AC relerr {r['ac_relerr']:.2e}"
 
 
 def test_dc_reproduces_pglib_baseline():
-    """DC objective within 1e-4 relative of the PGLib PowerModels DC baseline."""
+    """DC objective within 5e-5 relative of the PGLib PowerModels DC baseline."""
     for case, r in _load("reproduction.json").items():
-        assert r["dc_relerr"] <= 1e-4, f"{case}: DC relerr {r['dc_relerr']:.2e}"
+        assert r["dc_relerr"] <= 5e-5, f"{case}: DC relerr {r['dc_relerr']:.2e}"
 
 
 def test_soc_is_a_valid_lower_bound():

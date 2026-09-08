@@ -235,7 +235,7 @@ def _solver_config(solved_cases: list[str]) -> dict:
                    "options": "print_level=5 tol=1e-9 constr_viol_tol=1e-9 max_iter=3000",
                    "start": "flat / warm-from-DC / multistart (best reported)"},
             "socp": {"name": "IPOPT", "purpose": "convex NLP (global by convexity)",
-                     "options": "print_level=5 tol=1e-9 constr_viol_tol=1e-9"},
+                     "options": "print_level=5 tol=1e-9 constr_viol_tol=1e-9 max_iter=3000"},
         },
         "modules": sorted(modules.installed()),
         "python": platform.python_version(),

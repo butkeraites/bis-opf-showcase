@@ -179,11 +179,11 @@ def t_solverconfig():
 
 def t_methodtransfer():
     rows = [
-        ("1 · Framing", "Fleet-size &amp; routing decision for a large sugar-cane producer — the decision was fleet size, not “optimize logistics.”", "Choose the decision variables: real/reactive dispatch and voltage set-points, not “run the grid better.”"),
+        ("1 · Framing", "Fleet-size &amp; routing decision for a large agricultural producer — the decision was fleet size, not “optimize logistics.”", "Choose the decision variables: real/reactive dispatch and voltage set-points, not “run the grid better.”"),
         ("2 · Formulation", "Robust-optimization method (SIROM) published in <em>Expert Systems with Applications</em>.", "Full polar AC model with taps, shifts, charging, and both-end thermal limits; uncertainty named as an extension."),
         ("3 · Modeling", "Workforce scheduling via column generation on CPLEX.", "Model / data separation in AMPL; <code>check</code> guards; amplpy driver, not IDE scripts."),
         ("4 · Solver", "Heuristic-vs-exact choices on a 40,000+ location routing engine.", "Convexity first: HiGHS QP for DC, IPOPT NLP for AC, SOC for the bound."),
-        ("5 · Validation", "SIROM matched or beat literature methods in 92.5% of benchmark cases.", "Reproduce PGLib to &le;1e-5, then check the answer against independent AC physics."),
+        ("5 · Validation", "SIROM matched or beat literature methods in 92.5% of benchmark cases.", "Reproduce the AC baseline to &le;1e-5, then check the answer against independent AC physics."),
         ("6 · Production", "5-day → 5-minute model deployment at an insurer; ~$60K/mo saved by an in-house distance service.", "Containerized amplpy service, solve budgets, <code>solve_result</code> as a first-class status."),
         ("7 · Handoff", "Left a team of five owning the tooling (bugs −50%, velocity doubled).", "Repo, model docs, reference tests, runbook — the customer owns and runs it."),
     ]
@@ -314,10 +314,10 @@ def build():
         f"{style_block}\n</head>\n<body>\n{body_block}\n</body>\n</html>\n"
     )
     (PAGE / "index.html").write_text(index)
-    # artifact.html: title + style + body (the Artifact skeleton adds head/body)
-    (PAGE / "artifact.html").write_text(
-        "<title>BIS × AMPL — Optimal Power Flow</title>\n" + html
-    )
+    # artifact.html: title + style + body (the Artifact skeleton adds head/body).
+    # A short gallery name (no dash-explainer); the descriptive subtitle rides the
+    # Artifact `description` field at publish time.
+    (PAGE / "artifact.html").write_text("<title>BIS × AMPL OPF</title>\n" + html)
     print(f"wrote page/index.html ({len(index):,} bytes) and page/artifact.html")
 
 

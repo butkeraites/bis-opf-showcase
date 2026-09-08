@@ -23,7 +23,7 @@ from .result import Result
 MODEL_DIR = Path(__file__).resolve().parent.parent / "model"
 
 # balance-constraint name per model, used to extract nodal prices (LMPs)
-_BALANCE = {"dc": "balance", "ac": "p_balance", "socp": "p_balance", "acpf": "p_balance"}
+_BALANCE = {"dc": "balance", "ac": "p_balance", "socp": "p_balance"}
 
 
 class OPF:
@@ -78,7 +78,6 @@ class OPF:
         solver: str | None = None,
         start: str = "flat",
         multistart: int = 0,
-        verbose: bool = False,
     ) -> Result:
         solver = solver or ("highs" if kind == "dc" else "ipopt")
         model_files = {
@@ -93,20 +92,18 @@ class OPF:
             rng = np.random.default_rng(20260709)
             starts = ["flat", "warm"] + [f"rand{i}" for i in range(multistart)]
             for s in starts:
-                r = self._solve_once(kind, solver, s, model_files, verbose, rng)
+                r = self._solve_once(kind, solver, s, model_files, rng)
                 if r.solved and (best is None or r.objective < best.objective - 1e-9):
                     best = r
             if best is not None:
                 best.start = "multistart"
                 return best
             # fall through to a single reported attempt if nothing solved
-            return self._solve_once(kind, solver, "flat", model_files, verbose, rng)
+            return self._solve_once(kind, solver, "flat", model_files, rng)
 
-        return self._solve_once(
-            kind, solver, start, model_files, verbose, np.random.default_rng(1)
-        )
+        return self._solve_once(kind, solver, start, model_files, np.random.default_rng(1))
 
-    def _solve_once(self, kind, solver, start, model_files, verbose, rng) -> Result:
+    def _solve_once(self, kind, solver, start, model_files, rng) -> Result:
         ampl = AMPL()
         try:
             self._load(ampl, *model_files)
@@ -153,7 +150,7 @@ class OPF:
                 message=_last_solve_message(ampl).strip(),
             )
             res.iterations, res.jac_nonzeros = _parse_ipopt(log)
-            if sr in ("solved", "solved?"):
+            if res.solved:
                 self._collect(ampl, kind, res)
             return res
         finally:
@@ -206,7 +203,10 @@ class OPF:
             lmp.index.name = "bus"
             lmp["lmp"] = duals["dual"] / base
             res.lmps = lmp
-        except Exception:
+        except Exception as e:  # duals unavailable — surface it, don't hide it
+            import sys
+
+            print(f"[warn] LMP extraction failed for {self.case.name}/{kind}: {e}", file=sys.stderr)
             res.lmps = pd.DataFrame()
 
     def _flows(self, ampl: AMPL, kind: str) -> pd.DataFrame:

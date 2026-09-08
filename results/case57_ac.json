@@ -5,7 +5,7 @@
   "start": "multistart",
   "solve_result": "solved",
   "objective": 37589.338128006835,
-  "wall_time": 0.08910458302125335,
+  "wall_time": 0.07994149997830391,
   "n_vars": 448,
   "n_cons": 675,
   "iterations": 15,

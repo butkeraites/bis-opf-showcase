@@ -5,7 +5,7 @@
   "start": "flat",
   "solve_result": "solved",
   "objective": 96334.63976864958,
-  "wall_time": 0.44420879101380706,
+  "wall_time": 0.4075415829429403,
   "n_vars": 1342,
   "n_cons": 1910,
   "iterations": 71,

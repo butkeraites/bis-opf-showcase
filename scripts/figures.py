@@ -120,21 +120,23 @@ def fig_network_case14() -> str:
         col = BRAND if binding else LINE2
         w = 1.5 + 5 * (f["loading"] / fmax)
         body.append(line(sx(a[0]), sy(a[1]), sx(b[0]), sy(b[1]), stroke=col, w=w))
-    # nodes: color by LMP
+    # nodes: color by LMP on a teal->amber ramp (red is reserved for violations);
+    # the LMP spread is under $1.30, so print each value — colour alone can't carry it.
     for bus, (x, y) in coords.items():
         bus = int(bus)
         t = (lmp[bus] - lo) / (hi - lo) if hi > lo else 0.5
-        col = lerp_hex(ACCENT2, BRAND, t)
+        col = lerp_hex(ACCENT2, BRAND2, t)
         cx, cy = sx(x), sy(y)
         if bus in gen_buses:
             body.append(rect(cx - 9, cy - 9, 18, 18, col, rx=3, stroke=TEXT, sw=1.5))
         else:
             body.append(circle(cx, cy, 8, col, stroke=BG, sw=1.5))
         body.append(txt(cx, cy - 13, bus, size=10, fill=DIM))
+        body.append(txt(cx, cy + 20, f"{lmp[bus]:.1f}", size=8, fill=MUTED))
     # legend: LMP colorbar
     bx, by, bw = pad, H - 40, 200
     for i in range(bw):
-        body.append(line(bx + i, by, bx + i, by + 10, stroke=lerp_hex(ACCENT2, BRAND, i / bw), w=1))
+        body.append(line(bx + i, by, bx + i, by + 10, stroke=lerp_hex(ACCENT2, BRAND2, i / bw), w=1))
     body.append(txt(bx, by + 26, f"{lo:.1f}", size=10, fill=MUTED, anchor="start"))
     body.append(txt(bx + bw, by + 26, f"{hi:.1f} $/MWh (LMP)", size=10, fill=MUTED, anchor="end"))
     body.append(rect(W - 210, H - 46, 12, 12, MUTED, rx=3))
@@ -271,8 +273,11 @@ def fig_solvetime() -> str:
     body = []
     for e in range(int(math.floor(lymin)), int(math.ceil(lymax)) + 1):
         yv = 10 ** e
-        body.append(line(x0, sy(yv), x1, sy(yv), stroke=LINE, w=1))
-        body.append(txt(x0 - 8, sy(yv) + 3, f"{yv:g}", size=10, anchor="end"))
+        gy = sy(yv)
+        if gy < y1 - 0.5 or gy > y0 + 0.5:  # keep gridlines/labels inside the frame
+            continue
+        body.append(line(x0, gy, x1, gy, stroke=LINE, w=1))
+        body.append(txt(x0 - 8, gy + 3, f"{yv:g}", size=10, anchor="end"))
     for b in (14, 30, 57, 118):
         body.append(txt(sx(b), y0 + 14, b, size=10))
     for kind, pts in data.items():
