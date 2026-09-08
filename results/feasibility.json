@@ -1,0 +1,42 @@
+{
+  "case14": {
+    "max_p_mismatch": 9.51105540991648e-08,
+    "max_q_mismatch": 2.1844662992376307e-07,
+    "binding": {
+      "thermal": 0,
+      "v_lower": 0,
+      "v_upper": 3,
+      "angle": 0
+    }
+  },
+  "case30": {
+    "max_p_mismatch": 9.785643229065499e-08,
+    "max_q_mismatch": 2.394368490005183e-07,
+    "binding": {
+      "thermal": 1,
+      "v_lower": 0,
+      "v_upper": 3,
+      "angle": 0
+    }
+  },
+  "case57": {
+    "max_p_mismatch": 1.549226285035843e-07,
+    "max_q_mismatch": 4.3909285629695205e-07,
+    "binding": {
+      "thermal": 0,
+      "v_lower": 0,
+      "v_upper": 3,
+      "angle": 0
+    }
+  },
+  "case118": {
+    "max_p_mismatch": 4.2094542585730555e-07,
+    "max_q_mismatch": 2.7799918282944702e-06,
+    "binding": {
+      "thermal": 2,
+      "v_lower": 0,
+      "v_upper": 11,
+      "angle": 0
+    }
+  }
+}

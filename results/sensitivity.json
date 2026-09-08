@@ -1,0 +1,16 @@
+{
+  "line": 2,
+  "f_bus": 1,
+  "t_bus": 5,
+  "congested": true,
+  "derate_pct": 10.0,
+  "rate_before": 128.0,
+  "rate_after": 74.66,
+  "cost_before": 2178.08,
+  "cost_after": 2859.15,
+  "lmp_from_before": 7.921,
+  "lmp_to_before": 8.7528,
+  "lmp_from_after": 7.921,
+  "lmp_to_after": 44.8592,
+  "solved_after": "solved"
+}

@@ -1,0 +1,58 @@
+{
+  "case14": {
+    "buses": 14,
+    "branches": 20,
+    "gens": 5,
+    "dc_obj": 2051.53,
+    "dc_base": 2051.5,
+    "dc_relerr": 1.2824274920719271e-05,
+    "ac_obj": 2178.08,
+    "ac_base": 2178.1,
+    "ac_relerr": 8.983148218728334e-06,
+    "soc_obj": 2175.7,
+    "soc_gap_pct": 0.11,
+    "soc_gap_base": 0.11
+  },
+  "case30": {
+    "buses": 30,
+    "branches": 41,
+    "gens": 6,
+    "dc_obj": 7472.81,
+    "dc_base": 7472.8,
+    "dc_relerr": 1.963169423585827e-06,
+    "ac_obj": 8208.52,
+    "ac_base": 8208.5,
+    "ac_relerr": 1.8794823710810582e-06,
+    "soc_obj": 6662.15,
+    "soc_gap_pct": 18.84,
+    "soc_gap_base": 18.84
+  },
+  "case57": {
+    "buses": 57,
+    "branches": 80,
+    "gens": 7,
+    "dc_obj": 34772.95,
+    "dc_base": 34773.0,
+    "dc_relerr": 1.4984441951587192e-06,
+    "ac_obj": 37589.34,
+    "ac_base": 37589.0,
+    "ac_relerr": 8.99539777156022e-06,
+    "soc_obj": 37529.71,
+    "soc_gap_pct": 0.16,
+    "soc_gap_base": 0.16
+  },
+  "case118": {
+    "buses": 118,
+    "branches": 186,
+    "gens": 54,
+    "dc_obj": 93100.73,
+    "dc_base": 93101.0,
+    "dc_relerr": 2.9008679009082582e-06,
+    "ac_obj": 97213.61,
+    "ac_base": 97214.0,
+    "ac_relerr": 4.047559922474483e-06,
+    "soc_obj": 96334.64,
+    "soc_gap_pct": 0.9,
+    "soc_gap_base": 0.91
+  }
+}

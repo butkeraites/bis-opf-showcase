@@ -1,0 +1,35 @@
+{
+  "cases_solved": [
+    "case14",
+    "case30",
+    "case57",
+    "case118"
+  ],
+  "solvers": {
+    "dc": {
+      "name": "HiGHS",
+      "purpose": "convex QP/LP",
+      "options": "outlev=0"
+    },
+    "ac": {
+      "name": "IPOPT",
+      "linear_solver": "MUMPS",
+      "purpose": "nonconvex NLP",
+      "options": "print_level=5 tol=1e-9 constr_viol_tol=1e-9 max_iter=3000",
+      "start": "flat / warm-from-DC / multistart (best reported)"
+    },
+    "socp": {
+      "name": "IPOPT",
+      "purpose": "convex NLP (global by convexity)",
+      "options": "print_level=5 tol=1e-9 constr_viol_tol=1e-9"
+    }
+  },
+  "modules": [
+    "base",
+    "coin",
+    "highs"
+  ],
+  "python": "3.11.15",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "note": "Open-source solvers only; every number is reproducible from a clean clone."
+}
