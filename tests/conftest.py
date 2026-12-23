@@ -6,11 +6,12 @@ from __future__ import annotations
 
 import errno
 import subprocess
+import sys
+from pathlib import Path
 
 import pytest
 
-# macOS EBADARCH ("Bad CPU type in executable") and the portable "exec format error"
-_WRONG_ARCH = {getattr(errno, "EBADARCH", 86), errno.ENOEXEC}
+_EBADARCH = 86  # macOS "Bad CPU type in executable"; Python's errno lacks the name
 
 
 def ipopt_path() -> str:
@@ -24,6 +25,20 @@ def ipopt_path() -> str:
         ampl.close()
 
 
+def _foreign_elf(path: str) -> bool:
+    """Is ``path`` an ELF binary for another machine than this Python's?
+
+    Linux answers ENOEXEC for that, but also for an empty or garbage file.
+    """
+    try:
+        with open(path, "rb") as f, open(Path(sys.executable).resolve(), "rb") as own:
+            head, mine = f.read(20), own.read(20)
+    except OSError:
+        return False
+    return (len(head) == 20 and head[:4] == mine[:4] == b"\x7fELF"
+            and head[18:20] != mine[18:20])
+
+
 def unrunnable_reason(path: str) -> str | None:
     """Why ``path`` cannot be executed here, or None if the tests must run."""
     if not path:
@@ -31,7 +46,9 @@ def unrunnable_reason(path: str) -> str | None:
     try:
         subprocess.run([path, "-v"], capture_output=True, timeout=60)
     except OSError as e:
-        if e.errno in _WRONG_ARCH:
+        wrong_arch = ((sys.platform == "darwin" and e.errno == _EBADARCH)
+                      or (e.errno == errno.ENOEXEC and _foreign_elf(path)))
+        if wrong_arch:
             return f"ipopt cannot execute on this machine ({e.strerror}): {path}"
     return None
 

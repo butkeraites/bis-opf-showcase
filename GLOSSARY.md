@@ -31,7 +31,3 @@ O experimento que entrega o despacho DC à física AC e conta as violações.
 
 **Resultado publicado**:
 Os arquivos versionados em `results/` e `figures/`, que a página mostra.
-
-**Status `make-check`**:
-O commit status que `make status` publica com o resultado do `make check`.
-_Avoid_: check run, CI

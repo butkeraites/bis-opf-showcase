@@ -1,8 +1,9 @@
 """Run ``make check`` and publish its result as the ``make-check`` commit status
 on HEAD. Run it through ``make status``.
 
+The check runs on a clean temporary checkout of HEAD, not on the working tree.
 It refuses (and publishes nothing) when the tree is dirty, when HEAD is not on
-GitHub, or when either of those changes while the check runs. The description
+GitHub, or when the tree or HEAD change while the check runs. The description
 holds only fixed words and test counts, never text from the repository.
 """
 from __future__ import annotations
@@ -43,13 +44,35 @@ def require_on_github(sha: str) -> None:
         raise Refused(f"commit {sha} is not on GitHub (push it first): {found.stderr.strip()}")
 
 
+# Inherited variables that could soften the check: make flags (``-i``, ``-n``)
+# and extra makefiles, pytest options (``-k``) and plugins, other code on the
+# import path, another "gitleaks" or a config that allows everything.
+_DROPPED = ("MAKEFLAGS", "MFLAGS", "MAKEOVERRIDES", "MAKEFILES",
+            "PYTEST_ADDOPTS", "PYTEST_PLUGINS", "PYTHONPATH",
+            "GITLEAKS", "GITLEAKS_CONFIG", "GITLEAKS_CONFIG_TOML")
+
+
 def check_env(report: Path) -> dict:
-    """The environment for ``make check``, without what could soften it:
-    inherited make flags (``-i``, ``-n``) or pytest options (``-k``)."""
-    env = {k: v for k, v in os.environ.items()
-           if k not in ("MAKEFLAGS", "MFLAGS", "MAKEOVERRIDES", "PYTEST_ADDOPTS")}
+    """The environment for ``make check``."""
+    env = {k: v for k, v in os.environ.items() if k not in _DROPPED}
     env["PYTEST_ADDOPTS"] = f"--junitxml='{report}'"
     return env
+
+
+def check_commit(sha: str) -> tuple[int, dict | None]:
+    """Run ``make check`` on a fresh checkout of ``sha``: (exit code, counts)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        copy, report = Path(tmp) / "repo", Path(tmp) / "pytest.xml"
+        added = run("git", "worktree", "add", "--quiet", "--detach", str(copy), sha)
+        if added.returncode != 0:
+            raise Refused("could not make a clean checkout of HEAD")
+        try:
+            # SECRETS_BASE is fixed so a published result always scans the same range
+            code = run("make", "-C", str(copy), "check", "SECRETS_BASE=origin/main",
+                       f"PYTHON={sys.executable}", env=check_env(report)).returncode
+            return code, counts(report)
+        finally:
+            run("git", "worktree", "remove", "--force", str(copy))
 
 
 def counts(report: Path) -> dict | None:
@@ -78,12 +101,7 @@ def main() -> int:
     try:
         sha = clean_head()
         require_on_github(sha)
-        with tempfile.TemporaryDirectory() as tmp:
-            report = Path(tmp) / "pytest.xml"
-            # SECRETS_BASE is fixed here so a published result always scans the same range
-            code = run("make", "check", "SECRETS_BASE=origin/main",
-                       env=check_env(report)).returncode
-            n = counts(report)
+        code, n = check_commit(sha)
         if clean_head() != sha:
             raise Refused("HEAD moved while make check was running")
     except Refused as e:
