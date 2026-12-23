@@ -86,3 +86,12 @@ against the PGLib `MODEL.tex` and the published baseline before being committed.
 
 Code: MIT (see `LICENSE`). Test-case data: CC-BY-4.0 (see
 `data/LICENSE-notes.md`).
+
+## About BIS
+
+Built by **BIS — Butkeraites Intelligent Solutions LLC**, an AI consulting firm in Kennesaw, Georgia
+(Cobb County, Metro Atlanta). We build decision tools, AI lead generation and CRM automation for small
+and mid-sized businesses.
+
+- Website: [bisdecisions.com](https://bisdecisions.com)
+- Optimal power flow showcase page: [bisdecisions.com/showcase/optimal-power-flow](https://bisdecisions.com/showcase/optimal-power-flow)
