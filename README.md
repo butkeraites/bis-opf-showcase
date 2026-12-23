@@ -64,7 +64,8 @@ page/      template.html  index.html  artifact.html   (print CSS is inline in te
 ```bash
 make install          # amplpy + open-source solver modules (highs, coin/ipopt)
 make results          # solve, verify, write results/   (needs a license for 57/118)
-make test             # loader + acceptance table + acpf cross-check
+make test             # loader + acceptance table + acpf cross-check + check tooling
+make check            # tests + gitleaks on origin/main..HEAD (needs gitleaks)
 make figures page     # regenerate the SVGs and assemble the page
 ```
 
