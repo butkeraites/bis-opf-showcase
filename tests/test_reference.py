@@ -63,6 +63,7 @@ def test_summary_covers_all_solved_cases():
     assert set(repro) == set(cfg["cases_solved"])
 
 
+@pytest.mark.needs_ipopt
 def test_case14_end_to_end_solve():
     """Fast, license-free: a fresh case14 solve reproduces the baseline + physics."""
     case = load_case(DATA / "pglib_opf_case14_ieee.m")

@@ -41,6 +41,7 @@ def _ampl_acpf(case, p_set, vset):
     return V[V.columns[-1]]
 
 
+@pytest.mark.needs_ipopt
 def test_acpf_matches_newton_on_case14():
     case = load_case(DATA / "pglib_opf_case14_ieee.m")
     ac = OPF(case).solve(kind="ac", start="flat")
